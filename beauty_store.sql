@@ -1,7 +1,9 @@
 CREATE DATABASE beauty_store;
-    
+
+-- Select the beauty_store database
 USE beauty_store;
 
+-- Create the Product table
 CREATE TABLE Product (
     product_id INT AUTO_INCREMENT PRIMARY KEY,
     product_name VARCHAR(100) NOT NULL,
@@ -11,6 +13,7 @@ CREATE TABLE Product (
     price DECIMAL(10,2) NOT NULL
 );
 
+-- Create the Inventory table
 CREATE TABLE Inventory (
     inventory_id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -21,12 +24,14 @@ CREATE TABLE Inventory (
     FOREIGN KEY (product_id) REFERENCES Product(product_id)
 );
 
+-- Create the Brand table
 CREATE TABLE Brand (
     brand_id INT AUTO_INCREMENT PRIMARY KEY,
     brand_name VARCHAR(100) NOT NULL,
     brand_description TEXT
 );
 
+-- Create the Customer table
 CREATE TABLE Customer (
     customer_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
@@ -35,6 +40,7 @@ CREATE TABLE Customer (
     phone VARCHAR(20)
 );
 
+-- Create the Employee table
 CREATE TABLE Employee (
     employee_id INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
@@ -43,6 +49,7 @@ CREATE TABLE Employee (
     job_title VARCHAR(50)
 );
 
+-- Create the Message table
 CREATE TABLE Message (
     message_id INT AUTO_INCREMENT PRIMARY KEY,
     customer_id INT NOT NULL,
@@ -55,6 +62,7 @@ CREATE TABLE Message (
     FOREIGN KEY (employee_id) REFERENCES Employee(employee_id)
 );
 
+-- Create the FAQ table
 CREATE TABLE FAQ (
     faq_id INT AUTO_INCREMENT PRIMARY KEY,
     category VARCHAR(50) NOT NULL,
@@ -62,6 +70,7 @@ CREATE TABLE FAQ (
     answer TEXT NOT NULL
 );
 
+-- Insert sample products into the Product table
 INSERT INTO Product (product_name, brand, category, description, price)
 VALUES
 ('Hydrating Face Serum', 'The Ordinary', 'Skincare',
@@ -73,6 +82,7 @@ VALUES
 ('Vanilla Body Mist', 'Sol de Janeiro', 'Body Care',
  'Sweet vanilla-scented body mist', 25.00);
 
+-- Insert sample inventory quantities
 INSERT INTO Inventory (product_id, quantity_available, reorder_level)
 VALUES
 (1, 25, 5),
@@ -80,6 +90,56 @@ VALUES
 (3, 10, 3),
 (4, 30, 5);
 
- SELECT * FROM Product;
+ -- Display all products
+SELECT * FROM Product;
 
- SELECT * FROM Inventory;
+-- Display all inventory records
+SELECT * FROM Inventory;
+
+-- Insert sample brands
+INSERT INTO Brand (brand_name, brand_description)
+VALUES
+('The Ordinary', 'Skincare products'),
+('CeraVe', 'Skincare and facial care products'),
+('Chanel', 'Luxury beauty and fragrance products'),
+('Sol de Janeiro', 'Body care and fragrance products');
+
+-- Insert sample customers
+INSERT INTO Customer (first_name, last_name, email, phone)
+VALUES
+('Rebecca', 'Sanchez', 'sanchreb@example.com', '555-0101'),
+('Patricia', 'Ruiz', 'ruizpat@example.com', '555-0102'),
+('Sara', 'Flores', 'florsara@example.com', '555-0103');
+
+-- Insert sample employees
+INSERT INTO Employee (first_name, last_name, email, job_title)
+VALUES
+('Margaret', 'Wilson', 'wilsonm@beautystore.com', 'Sales Associate'),
+('Mia', 'Lopez', 'lopezm@beautystore.com', 'Customer Service');
+
+-- Insert sample customer messages and employee responses
+INSERT INTO Message
+(customer_id, employee_id, message_subject, customer_question, employee_response)
+VALUES
+(1, 1, 'Product for dry skin',
+ 'Is the Hydrating Face Serum suitable for dry skin?',
+ 'The serum is designed to help with skin hydration.'),
+(2, 2, 'Fragrance question',
+ 'How should I store my perfume?',
+ 'Store perfume in a cool place away from direct sunlight.'),
+(3, 1, 'Product availability',
+ 'Do you have the Vanilla Body Mist in stock?',
+ 'Yes, the Vanilla Body Mist is currently available.');
+
+-- Insert frequently asked questions
+INSERT INTO FAQ (category, question, answer)
+VALUES
+('Skincare',
+ 'How should I store skincare products?',
+ 'Store products according to their labels and keep them away from excessive heat.'),
+('Fragrance',
+ 'How should I store perfume?',
+ 'Keep perfume in a cool, dry place away from direct sunlight.'),
+('Product Availability',
+ 'How can I check if a product is in stock?',
+ 'Employees can check the Inventory table for the available quantity.');
