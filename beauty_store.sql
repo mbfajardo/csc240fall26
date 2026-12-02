@@ -90,12 +90,6 @@ VALUES
 (3, 10, 3),
 (4, 30, 5);
 
- -- Display all products
-SELECT * FROM Product;
-
--- Display all inventory records
-SELECT * FROM Inventory;
-
 -- Insert sample brands
 INSERT INTO Brand (brand_name, brand_description)
 VALUES
@@ -143,3 +137,24 @@ VALUES
 ('Product Availability',
  'How can I check if a product is in stock?',
  'Employees can check the Inventory table for the available quantity.');
+
+ -- Display all products
+SELECT * FROM Product;
+
+-- Display all inventory records
+SELECT * FROM Inventory;
+
+-- Display all brands
+SELECT * FROM Brand;
+
+-- Display all customers
+SELECT * FROM Customer;
+
+-- Display all employees
+SELECT * FROM Employee;
+
+-- Display all customer messages
+SELECT * FROM Message;
+
+-- Display all FAQ
+SELECT * FROM FAQ;
