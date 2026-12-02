@@ -1,6 +1,6 @@
 # CSC240 Class Project
 
-##Project Title
+# Project Title
 Beauty Store Inventory and Customer Inquiry System
 
 ## Overview
