@@ -158,3 +158,21 @@ SELECT * FROM Message;
 
 -- Display all FAQ
 SELECT * FROM FAQ;
+
+-- Alter the Message table to add an inquiry status column
+USE beauty_store;
+
+ALTER TABLE Message
+ADD message_status VARCHAR(20) DEFAULT 'Pending';
+
+-- Update the status of customer inquiries
+UPDATE Message
+SET message_status = 'Answered'
+WHERE message_id = 1;
+
+UPDATE Message
+SET message_status = 'Resolved'
+WHERE message_id = 2;
+
+-- Display customer messages and their inquiry statuses
+SELECT * FROM Message;
