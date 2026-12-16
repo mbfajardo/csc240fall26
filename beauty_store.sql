@@ -176,3 +176,31 @@ WHERE message_id = 2;
 
 -- Display customer messages and their inquiry statuses
 SELECT * FROM Message;
+
+-- Alter the Customer and Employee table
+ALTER TABLE Customer
+ADD CONSTRAINT unique_customer_email UNIQUE (email);
+
+ALTER TABLE Employee
+ADD CONSTRAINT unique_employee_email UNIQUE (email);
+
+-- Add care instructions to the Product table
+ALTER TABLE Product
+ADD care_instructions TEXT;
+
+-- Update product care instructions
+UPDATE Product
+SET care_instructions = 'Store in a cool, dry place away from direct sunlight.'
+WHERE product_id = 3;
+
+UPDATE Product
+SET care_instructions = 'Follow the product label instructions and avoid excessive heat.'
+WHERE product_id = 1;
+
+UPDATE Product
+SET care_instructions = 'Store according to the product label.'
+WHERE product_id = 2;
+
+UPDATE Product
+SET care_instructions = 'Keep away from excessive heat and direct sunlight.'
+WHERE product_id = 4;
