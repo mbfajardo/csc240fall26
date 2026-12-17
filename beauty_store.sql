@@ -204,3 +204,79 @@ WHERE product_id = 2;
 UPDATE Product
 SET care_instructions = 'Keep away from excessive heat and direct sunlight.'
 WHERE product_id = 4;
+
+-- Create a view to display skincare products
+CREATE VIEW skincare_products AS
+SELECT
+    product_id,
+    product_name,
+    brand,
+    category,
+    description,
+    care_instructions,
+    price
+FROM Product
+WHERE category = 'Skincare';
+
+-- Display skincare products
+SELECT * FROM skincare_products;
+
+-- Create a view to display fragrance products
+CREATE VIEW fragrance_products AS
+SELECT
+    product_id,
+    product_name,
+    brand,
+    category,
+    description,
+    care_instructions,
+    price
+FROM Product
+WHERE category = 'Fragrance';
+
+-- Display fragrance products
+SELECT * FROM fragrance_products;
+
+-- Create a stored procedure to add a customer message
+DELIMITER //
+
+CREATE PROCEDURE create_message(
+    IN p_customer_id INT,
+    IN p_message_subject VARCHAR(150),
+    IN p_customer_question TEXT
+)
+BEGIN
+    INSERT INTO Message (
+        customer_id,
+        message_subject,
+        customer_question,
+        message_status
+    )
+    VALUES (
+        p_customer_id,
+        p_message_subject,
+        p_customer_question,
+        'Pending'
+    );
+END //
+
+DELIMITER ;
+
+-- Create a stored procedure to respond to a customer message
+DELIMITER //
+
+CREATE PROCEDURE respond_to_message(
+    IN p_message_id INT,
+    IN p_employee_id INT,
+    IN p_employee_response TEXT
+)
+BEGIN
+    UPDATE Message
+    SET
+        employee_id = p_employee_id,
+        employee_response = p_employee_response,
+        message_status = 'Answered'
+    WHERE message_id = p_message_id;
+END //
+
+DELIMITER ;
