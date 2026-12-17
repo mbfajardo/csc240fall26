@@ -280,3 +280,44 @@ BEGIN
 END //
 
 DELIMITER ;
+
+-- Create a function to calculate total inventory value
+DELIMITER //
+
+CREATE FUNCTION calculate_inventory_value()
+RETURNS DECIMAL(12,2)
+READS SQL DATA
+BEGIN
+    DECLARE total_value DECIMAL(12,2);
+
+    SELECT SUM(Product.price * Inventory.quantity_available)
+    INTO total_value
+    FROM Product
+    INNER JOIN Inventory ON Product.product_id = Inventory.product_id;
+
+    RETURN IFNULL(total_value, 0);
+END //
+
+DELIMITER ;
+
+-- Test the create_message stored procedure
+CALL create_message(
+    1,
+    'Skincare question',
+    'Can I use the Hydrating Face Serum every day?'
+);
+
+-- Display the newly created message
+SELECT * FROM Message
+ORDER BY message_id DESC;
+
+-- Test the respond_to_message stored procedure
+CALL respond_to_message(
+    4,
+    1,
+    'Please follow the product label instructions.'
+);
+
+-- Display the updated message
+SELECT * FROM Message
+WHERE message_id = 4;
