@@ -178,6 +178,12 @@ WHERE message_id = 2;
 -- Display customer messages and their inquiry statuses
 SELECT * FROM Message;
 
+-- =========================================
+-- DATABASE IMPROVEMENTS BASED ON PROJECT FEEDBACK
+-- =========================================
+
+USE beauty_store;
+
 -- Alter the Customer and Employee table
 ALTER TABLE Customer
 ADD CONSTRAINT unique_customer_email UNIQUE (email);
