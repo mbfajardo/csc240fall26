@@ -224,9 +224,6 @@ SELECT
 FROM Product
 WHERE category = 'Skincare';
 
--- Display skincare products
-SELECT * FROM skincare_products;
-
 -- Create a view to display fragrance products
 CREATE VIEW fragrance_products AS
 SELECT
@@ -239,6 +236,9 @@ SELECT
     price
 FROM Product
 WHERE category = 'Fragrance';
+
+-- Display skincare products
+SELECT * FROM skincare_products;
 
 -- Display fragrance products
 SELECT * FROM fragrance_products;
