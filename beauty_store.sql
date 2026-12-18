@@ -90,6 +90,12 @@ VALUES
 (3, 10, 3),
 (4, 30, 5);
 
+ -- Display all products
+SELECT * FROM Product;
+
+-- Display all inventory records
+SELECT * FROM Inventory;
+
 -- Insert sample brands
 INSERT INTO Brand (brand_name, brand_description)
 VALUES
@@ -138,11 +144,6 @@ VALUES
  'How can I check if a product is in stock?',
  'Employees can check the Inventory table for the available quantity.');
 
- -- Display all products
-SELECT * FROM Product;
-
--- Display all inventory records
-SELECT * FROM Inventory;
 
 -- Display all brands
 SELECT * FROM Brand;
@@ -299,6 +300,9 @@ BEGIN
 END //
 
 DELIMITER ;
+
+-- Calculate the total value of available store inventory
+SELECT calculate_inventory_value() AS total_inventory_value;
 
 -- Test the create_message stored procedure
 CALL create_message(
