@@ -288,6 +288,28 @@ END //
 
 DELIMITER ;
 
+-- Test the create_message stored procedure
+CALL create_message(
+    1,
+    'Skincare question',
+    'Can I use the Hydrating Face Serum every day?'
+);
+
+-- Test the respond_to_message stored procedure
+CALL respond_to_message(
+    4,
+    1,
+    'Please follow the product label instructions.'
+);
+
+-- Display the newly created message
+SELECT * FROM Message
+ORDER BY message_id DESC;
+
+-- Display the updated message
+SELECT * FROM Message
+WHERE message_id = 4;
+
 -- Create a function to calculate total inventory value
 DELIMITER //
 
@@ -309,25 +331,3 @@ DELIMITER ;
 
 -- Calculate the total value of available store inventory
 SELECT calculate_inventory_value() AS total_inventory_value;
-
--- Test the create_message stored procedure
-CALL create_message(
-    1,
-    'Skincare question',
-    'Can I use the Hydrating Face Serum every day?'
-);
-
--- Display the newly created message
-SELECT * FROM Message
-ORDER BY message_id DESC;
-
--- Test the respond_to_message stored procedure
-CALL respond_to_message(
-    4,
-    1,
-    'Please follow the product label instructions.'
-);
-
--- Display the updated message
-SELECT * FROM Message
-WHERE message_id = 4;
